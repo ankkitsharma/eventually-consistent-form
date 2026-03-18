@@ -33,8 +33,9 @@ export function useSubmitForm({ onSettled }: UseSubmitFormOptions = {}) {
         });
       } else {
         // Subsequent attempts — update the existing toast in-place
+        // failureCount reflects failures so far; this mutate call is attempt failureCount+1
         toast.loading(
-          `Retrying... (attempt ${mutation.failureCount} of ${MAX_RETRIES})`,
+          `Retrying... (attempt ${mutation.failureCount + 1} of ${MAX_RETRIES})`,
           {
             id: toastIdRef.current,
             description: `${payload.email} — $${payload.amount.toLocaleString()}`,
